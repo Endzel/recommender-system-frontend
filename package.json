@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@babel/runtime": "^8.1.0",
-    "@vuepic/vue-datepicker": "^14.0.0",
+    "@vuepic/vue-datepicker": "^14.1.0",
     "axios": "^1.21.1",
     "bootstrap": "^5.3.9",
     "bootstrap-vue-next": "^1.2.4",
