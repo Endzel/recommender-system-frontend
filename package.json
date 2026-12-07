@@ -19,7 +19,7 @@
     "@vuepic/vue-datepicker": "^14.1.0",
     "axios": "^1.21.1",
     "bootstrap": "^5.3.9",
-    "bootstrap-vue-next": "^1.2.4",
+    "bootstrap-vue-next": "^1.4.0",
     "hover.css": "^2.3.2",
     "vue": "^3.5.46",
     "vue-multiselect": "^3.5.0",
