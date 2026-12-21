@@ -15,7 +15,7 @@
     "staticpath": "dist"
   },
   "dependencies": {
-    "@babel/runtime": "^8.1.0",
+    "@babel/runtime": "^8.1.8",
     "@vuepic/vue-datepicker": "^14.1.0",
     "axios": "^1.22.0",
     "bootstrap": "^5.3.9",
