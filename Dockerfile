@@ -15,6 +15,9 @@ RUN npm install
 # copy project files and folders to the current working directory (i.e. 'app' folder)
 COPY . .
 
+# address of the API, e.g. docker build --build-arg API_URL=https://example.com/api/ .
+ARG API_URL
+
 # build app for production with minification
 RUN npm run build
 

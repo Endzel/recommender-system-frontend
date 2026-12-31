@@ -17,6 +17,7 @@
 <script>
     export default {
         name: 'TextAreaField',
+        emits: ['update'],
         props: {
             placeholder: {
                 type: String,

@@ -1,8 +1,8 @@
 <template>
     <div class="div-date">
         <b-row>
-            <b-col><datepicker v-model="value" format="yyyy-MM-dd" @update:model-value="updateValue" :enable-time-picker="false"></datepicker></b-col>
-            <b-col><i class="fa fa-calendar" aria-hidden="true"/></b-col>
+            <b-col><datepicker :model-value="value" model-type="yyyy-MM-dd" :formats="{ input: 'yyyy-MM-dd' }" :time-config="{ enableTimePicker: false }" auto-apply @update:model-value="updateValue"></datepicker></b-col>
+            <b-col cols="auto"><i class="fa fa-calendar" aria-hidden="true"/></b-col>
         </b-row>
     </div>
 </template>
@@ -13,6 +13,7 @@
 
     export default {
         name: 'DateField',
+        emits: ['update:modelValue'],
         components: { 'datepicker': VueDatePicker, },
         props: {},
         data () {
@@ -23,9 +24,7 @@
         methods: {
             updateValue(value) {
                 this.value = value
-                if (value !== null && value !== undefined){
-                     this.$emit('update:modelValue', value.toISOString().split('T')[0])
-                }
+                this.$emit('update:modelValue', value || '')
             },
         },
     }

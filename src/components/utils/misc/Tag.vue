@@ -7,6 +7,7 @@
 <script>
     export default {
         name: 'Tag',
+        emits: ['click'],
         props: {
             color: {
                 type: String,
@@ -14,7 +15,7 @@
                 default: 'yellow'
             },
             value: {
-                type: String,
+                type: [String, Number],
                 required: false,
                 default: ''
             },

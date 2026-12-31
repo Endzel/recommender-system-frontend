@@ -1,14 +1,7 @@
 <template>
-    <transition name="fade">
-        <b-alert
-            v-if="dismiss_count_down"
-            :show="dismiss_count_down"
-            :variant="type"
-            @dismissed="dismiss_count_down = 0"
-            @dismiss-count-down="countDownChanged">
-            {{ this.message }}
-        </b-alert>
-    </transition>
+    <b-alert :model-value="duration" :variant="type" @hidden="hide">
+        {{ this.message }}
+    </b-alert>
 </template>
 
 <script>
@@ -27,22 +20,12 @@
         },
         data () {
             return {
-                dismiss_count_down: 4,
+                duration: 4000,
             }
         },
         methods: {
-            clicked() {
-                this.dismiss_count_down = 0
-                this.$emit('click')
-                if (this.to != undefined && !this.external) {
-                    this.$router.push(this.to)
-                }
-            },
-            countDownChanged (dismiss_count_down) {
-                this.dismiss_count_down = dismiss_count_down
-                if (this.dismiss_count_down === 0) {
-                    this.$store.dispatch('setAlert', { show: false, })
-                }
+            hide() {
+                this.$store.dispatch('setAlert', { show: false, })
             },
         },
     }
@@ -78,14 +61,5 @@
             color: $white;
         }
     }
-
-
-    .fade-enter-active, .fade-leave-active {
-      transition: opacity .5s;
-    }
-    .fade-enter, .fade-leave-to /* .fade-leave-active below version 2.1.8 */ {
-      opacity: 0;
-    }
-
 
 </style>

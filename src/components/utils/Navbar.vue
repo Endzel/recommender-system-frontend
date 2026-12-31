@@ -1,8 +1,8 @@
 <template>
-    <b-navbar id="navbar" fixed="up" toggleable="lg" variant="faded" type="dark">
+    <b-navbar id="navbar" toggleable="lg" class="navbar-dark">
         <btn v-if="is_staff" @click="goToAdmin" color="blue" class="btn-admin">Configurar motor</btn>
         <b-container class="navbar-section">
-            <b-nav-toggle target="nav_collapse"></b-nav-toggle>
+            <b-navbar-toggle target="nav_collapse"></b-navbar-toggle>
             <b-collapse is-nav id="nav_collapse" class="navbar-section">
                 <b-navbar-nav class="ml-auto">
                     <b-navbar-nav>
@@ -37,7 +37,7 @@
         },
         methods: {
             goToAdmin() {
-                window.location.href = "http://localhost:8000/admin/"
+                window.location.href = new URL('/admin/', new URL(this.$store.state.api.domain, window.location.href)).href
             }
         }
     }

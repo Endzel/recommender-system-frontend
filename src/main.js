@@ -24,4 +24,5 @@ app.use(VueCookie)
 app.use(GlobalComponents)
 app.use(GlobalMixins)
 
-app.mount('#app')
+// App reads the current route while it is being created, so wait for the first navigation
+router.isReady().then(() => app.mount('#app'))

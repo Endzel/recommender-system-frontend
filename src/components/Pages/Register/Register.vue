@@ -11,29 +11,29 @@
             <b-container id="register-form">
                 <b-row>
                     <b-col>
-                        <input-field placeholder="alumno@ejemplo.com" v-model="register_body.email" @keydown.enter.native="register"></input-field>
+                        <input-field placeholder="alumno@ejemplo.com" v-model="register_body.email" @keydown.enter="register"></input-field>
                     </b-col>
                 </b-row>
                 <hr>
                 <b-row>
                     <b-col>
-                        <input-field placeholder="Nombre" v-model="register_body.first_name" @keydown.enter.native="register"></input-field>
+                        <input-field placeholder="Nombre" v-model="register_body.first_name" @keydown.enter="register"></input-field>
                     </b-col>
                 </b-row>
                 <b-row>
                     <b-col>
-                        <input-field placeholder="Apellido" v-model="register_body.last_name" @keydown.enter.native="register"></input-field>
+                        <input-field placeholder="Apellido" v-model="register_body.last_name" @keydown.enter="register"></input-field>
                     </b-col>
                 </b-row>
                 <hr>
                 <b-row>
                     <b-col>
-                        <input-field placeholder="••••••••" v-model="register_body.password" type="password" @keydown.enter.native="register"></input-field>
+                        <input-field placeholder="••••••••" v-model="register_body.password" type="password" @keydown.enter="register"></input-field>
                     </b-col>
                 </b-row>
                 <b-row>
                     <b-col>
-                        <input-field placeholder="••••••••" v-model="register_body.confirm_password" type="password" @keydown.enter.native="register"></input-field>
+                        <input-field placeholder="••••••••" v-model="register_body.confirm_password" type="password" @keydown.enter="register"></input-field>
                     </b-col>
                 </b-row>
                 <b-row>
@@ -71,7 +71,7 @@
                             this.$store.dispatch('login', response.data)
                         }, response => {})
                     }, response => {
-                        this.feedback = response.body.error;
+                        this.feedback = this.apiError(response, 'No se ha podido completar el registro :(')
                     });
                 } else {
                     this.feedback = "Las contraseñas no coinciden :("

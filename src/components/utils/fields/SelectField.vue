@@ -3,9 +3,10 @@
         <div class="d-flex field-header">
             <div v-if="label !== null" class="label"><span>{{ label }}</span></div>
         </div>
-        <b-form-select :v-model="value" :value="value" class="select" @input="updateValue">
-            <option disabled value="">Select one</option>
-            <option v-for="(option, index) in options" :key="index" :value="option.key">{{ option.text }}</option>
+        <b-form-select v-model="selected" :options="options" value-field="key" text-field="text" class="select">
+            <template #first>
+                <option disabled value="">Select one</option>
+            </template>
         </b-form-select>
     </div>
 </template>
@@ -14,7 +15,12 @@
 
     export default {
         name: 'SelectField',
+        emits: ['update:modelValue'],
         props: {
+            modelValue: {
+                required: false,
+                default: ''
+            },
             initialValue: {
                 required: false,
                 default: ''
@@ -30,13 +36,24 @@
         },
         data () {
             return {
-                value: '',
+                value: this.modelValue,
             }
         },
-        methods: {
-            updateValue(value) {
-                this.value = value
-                this.$emit('input', value)
+        computed: {
+            selected: {
+                get() {
+                    // Fall back to the placeholder while the value matches no option
+                    return (this.options || []).some(option => option.key === this.value) ? this.value : ''
+                },
+                set(value) {
+                    this.value = value
+                    this.$emit('update:modelValue', value)
+                },
+            },
+        },
+        watch: {
+            modelValue(new_val) {
+                this.value = new_val
             },
         },
         created: function() {

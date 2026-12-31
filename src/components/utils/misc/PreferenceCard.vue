@@ -5,7 +5,7 @@
                 <span class="title">{{ this.data.domain }}</span>
             </b-col>
             <b-col class="star-rating-col">
-                <star-rating v-model="rating" :increment="1" :max-rating="10" inactive-color="#fff" active-color="#ff0" :star-size="20" :show-rating="true" @rating-selected="setValue(rating)"></star-rating>
+                <star-rating :model-value="rating" :number-of-stars="10" inactive-color="#fff" :star-size="20" @update:model-value="setValue"></star-rating>
             </b-col>
         </b-row>
     </b-container>
@@ -69,9 +69,11 @@
                     this.ready = true
                 }, response => {});
             },
-            setValue(index) {
+            setValue(value) {
+                // The library reports the exact click position (e.g. 3.4), so round up to the clicked star
+                this.rating = Math.min(Math.max(Math.ceil(value), 1), 10)
                 let params = {}
-                params['weight'] = this.values_list[index]
+                params['weight'] = this.values_list[this.rating]
                 params['context_segment'] = this.data.id
                 params['user'] = this.$store.state.user
                 if (this.isEmpty(this.user_context)) {

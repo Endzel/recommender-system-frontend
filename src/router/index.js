@@ -16,17 +16,20 @@ export default createRouter({
         {
           path: '/login',
           name: 'Login',
-          component: Login
+          component: Login,
+          meta: { public: true }
         },
         {
           path: '/register',
           name: 'Register',
-          component: Register
+          component: Register,
+          meta: { public: true }
         },
         {
           path: '/forgot_password',
           name: 'ForgotPassword',
-          component: ForgotPassword
+          component: ForgotPassword,
+          meta: { public: true }
         },
         {
           path: '/',

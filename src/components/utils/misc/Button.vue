@@ -1,10 +1,11 @@
 <template>
-    <b-btn :class="'button ' + 'button-' + size + ' button-' + color" @click="clicked"><slot></slot></b-btn>
+    <b-button :class="'button ' + 'button-' + size + ' button-' + color" @click="clicked"><slot></slot></b-button>
 </template>
 
 <script>
     export default {
         name: 'Button',
+        emits: ['click'],
         props: {
             color: {
                 type: String,

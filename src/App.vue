@@ -1,7 +1,7 @@
 <template>
 
 
-    <div id="app-login" v-if="this.$store.state.logged_in !== true">
+    <div id="app-login" v-if="$route.meta.public">
 
       <router-view/>
 
@@ -43,7 +43,7 @@
         },
         beforeCreate: function () {
             document.title = "Sistema de recomendación turístico grupal"
-            if (!(this.$route.name === 'Login' && this.$route.query.logout) && this.$route.name !== 'Register') {
+            if (!(this.$route.name === 'Login' && this.$route.query.logout) && !['Register', 'ForgotPassword'].includes(this.$route.name)) {
                 this.$store.dispatch('searchInfos')
             }
         },
