@@ -5,25 +5,25 @@
         </b-row>
         <b-row class="field-group">
             <b-col><p>¿Dónde vas?</p></b-col>
-            <b-col><select-field v-model="city" :options="this.cities"  @input="updateCity"/></b-col>
+            <b-col><select-field v-model="city" :options="this.cities" @update:model-value="updateCity"/></b-col>
         </b-row>
         <b-row class="field-group">
             <b-col><p>Fecha ida</p></b-col>
-            <b-col><date-field @input="updateStartDate"/></b-col>
+            <b-col><date-field @update:model-value="updateStartDate"/></b-col>
         </b-row>
         <b-row class="field-group">
             <b-col><p>Fecha vuelta</p></b-col>
-            <b-col><date-field @input="updateEndDate"/></b-col>
+            <b-col><date-field @update:model-value="updateEndDate"/></b-col>
         </b-row>
         <b-row class="field-group">
             <b-col><p>¿Con quién?</p></b-col>
             <b-col>
-                <multiselect :searchable="false" v-model="friends" :options="this.users" :multiple="true" :close-on-select="false" :clear-on-select="false" label="text" placeholder="Amigos" track-by="text" @input="updateFriends"/>
+                <multiselect :searchable="false" v-model="friends" :options="this.users" :multiple="true" :close-on-select="false" :clear-on-select="false" label="text" placeholder="Amigos" track-by="text" @update:model-value="updateFriends"/>
             </b-col>
         </b-row>
         <b-row class="field-group">
             <b-col><p>Contexto y nivel</p></b-col>
-            <b-col><select-field v-model="context" :options="this.contexts" @input="updateContext"/></b-col>
+            <b-col><select-field v-model="context" :options="this.contexts" @update:model-value="updateContext"/></b-col>
         </b-row>
         <b-row v-if="context !== 0">
             <b-col><valoration-card color="grey" :title="context_text" @update="updateContextValue"></valoration-card></b-col>

@@ -10,8 +10,9 @@
 <script>
     export default {
         name: 'Checkbox',
+        emits: ['update:modelValue'],
         props: {
-            value: {
+            modelValue: {
                 required: false,
             },
             'pre-checked': {
@@ -27,18 +28,18 @@
         },
         data () {
             return {
-                checked: this.value,
+                checked: this.modelValue,
             }
         },
         watch: {
-            disabled(new_val) {
-                this.disabled = new_val
+            modelValue(new_val) {
+                this.checked = new_val
             }
         },
         methods: {
             updateValue(value) {
                 this.checked = !this.checked
-                this.$emit('input', this.checked)
+                this.$emit('update:modelValue', this.checked)
             },
         },
         mounted: function () {

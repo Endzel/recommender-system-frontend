@@ -5,7 +5,7 @@
                 <span class="title">{{ title }}</span>
             </b-col>
             <b-col class="star-rating-col">
-                <star-rating v-model="rating" :increment="1" :max-rating="10" inactive-color="#fff" active-color="#ff0" :star-size="20" :show-rating="true" @rating-selected="setValue(rating)"></star-rating>
+                <star-rating :model-value="rating" :number-of-stars="10" inactive-color="#fff" :star-size="20" @update:model-value="setValue"></star-rating>
             </b-col>
         </b-row>
     </b-container>
@@ -16,6 +16,7 @@
 
     export default {
         name: 'ValorationCard',
+        emits: ['update'],
         components: { 'star-rating' : starRating },
         props: {
             color: {
@@ -51,11 +52,10 @@
             }
         },
         methods: {
-            clicked() {
-                this.$emit('click')
-            },
-            setValue(index) {
-                this.$emit('update', this.values_list[index])
+            setValue(value) {
+                // The library reports the exact click position (e.g. 3.4), so round up to the clicked star
+                this.rating = Math.min(Math.max(Math.ceil(value), 1), 10)
+                this.$emit('update', this.values_list[this.rating])
             }
         },
         created: function() {

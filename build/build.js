@@ -34,6 +34,12 @@ const webpackConfig = require('./webpack.prod.conf')
     }
 
     console.log(chalk.cyan('  Build complete.\n'))
+    if (!process.env.API_URL) {
+      console.log(chalk.yellow(
+        '  Warning: API_URL is not set, so this build calls the local API at http://127.0.0.1:8000/api/.\n' +
+        '  For a real deployment run: API_URL=https://example.com/api/ npm run build\n'
+      ))
+    }
     console.log(chalk.yellow(
       '  Tip: built files are meant to be served over an HTTP server.\n' +
       '  Opening index.html over file:// won\'t work.\n'

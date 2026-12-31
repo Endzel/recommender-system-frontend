@@ -11,7 +11,7 @@
             <b-container id="register-form">
                 <b-row>
                     <b-col>
-                        <input-field placeholder="alumno@ejemplo.com" v-model="register_body.email" @keydown.enter.native="register"></input-field>
+                        <input-field placeholder="alumno@ejemplo.com" v-model="register_body.email" @keydown.enter="register"></input-field>
                     </b-col>
                 </b-row>
                 <hr>
@@ -43,15 +43,10 @@
         methods: {
             register() {
                 if (this.register_body.email !== undefined) {
-                    this.apiPost(this.$store.state.api.domain + 'users/forgot_password$', this.register_body).then(response => {
-                        this.$store.dispatch('join', {email: this.register_body.email, password: this.register_body.password })
-                        this.apiPost('users/login', {username: this.register_body.email, password: this.register_body.password }).then(response => {
-                            this.$store.dispatch('setAlert', { show: true, type: 'info', message: 'Email enviado!'})
-                            this.$store.dispatch('login', response.data)
-                        }, response => {})
+                    this.apiPost('users/forgot_password', this.register_body).then(response => {
+                        this.feedback = 'Email enviado!'
                     }, response => {
-                        this.$store.dispatch('setAlert', { show: true, type: 'error', message: 'Ha habido un error :('})
-                        this.feedback = response.body.error;
+                        this.feedback = this.apiError(response, 'Ha habido un error :(')
                     });
                 } else {
                     this.feedback = "Escribe tu email, por favor"

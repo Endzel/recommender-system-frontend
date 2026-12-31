@@ -36,9 +36,6 @@
                 required: true,
             },
         },
-        data () {
-
-        },
         methods: {
             clicked() {
                 this.$emit('click')

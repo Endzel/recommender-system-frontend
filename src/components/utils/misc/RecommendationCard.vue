@@ -18,9 +18,9 @@
                         <b-col class="mt-3">
                             <span class="title">{{ data.city.name }}</span>
                         </b-col>
-                        <div>
+                        <b-col cols="auto">
                             <tag size="big" class="float-right right-info" color="orange" :value="data.city.country"/>
-                        </div>
+                        </b-col>
                     </b-row>
                 </b-col>
             </b-row>

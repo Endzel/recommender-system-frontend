@@ -21,7 +21,12 @@
 <script>
     export default {
         name: 'InputField',
+        emits: ['update:modelValue'],
         props: {
+            modelValue: {
+                required: false,
+                default: undefined
+            },
             type: {
                 type: String,
                 required: false,
@@ -54,22 +59,19 @@
         },
         data () {
             return {
-                value: this.initialValue,
+                value: this.modelValue ?? this.initialValue,
             }
         },
         watch: {
-            disabled(new_val) {
-                this.disabled = new_val
+            modelValue(new_val) {
+                this.value = new_val
             },
         },
         methods: {
             updateValue(value) {
                 this.value = value
-                this.$emit('input', this.value)
+                this.$emit('update:modelValue', this.value)
             },
-        },
-        created: function() {
-            this.value = this.initialValue
         },
     }
 </script>
